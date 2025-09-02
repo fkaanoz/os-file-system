@@ -1,0 +1,43 @@
+./EE442_2375434_PA2.out test.disk -write file1.txt dest_1 &&
+./EE442_2375434_PA2.out test.disk -write file2.txt dest_2 &&
+./EE442_2375434_PA2.out test.disk -write file3.txt dest_3 &&
+./EE442_2375434_PA2.out test.disk -write file4.txt dest_4 &&
+./EE442_2375434_PA2.out test.disk -write file5.txt dest_5
+
+./EE442_2375434_PA2.out test.disk -list
+./EE442_2375434_PA2.out test.disk -sorta
+
+./EE442_2375434_PA2.out test.disk -read dest_3 another.txt
+./EE442_2375434_PA2.out test.disk -rename dest_1 destdest_1
+
+
+./EE442_2375434_PA2.out test.disk -delete destdest_1
+
+./EE442_2375434_PA2.out test.disk -printfat
+
+./EE442_2375434_PA2.out test.disk -printfilelist
+
+./EE442_2375434_PA2.out test.disk -duplicate dest_3
+
+./EE442_2375434_PA2.out test.disk -hide dest_3_copy
+./EE442_2375434_PA2.out test.disk -unhide .dest_3_copy
+
+
+./EE442_2375434_PA2.out test.disk -search dest_4
+
+./EE442_2375434_PA2.out test.disk -delete dest_2
+./EE442_2375434_PA2.out test.disk -write file4.txt new_f_1
+./EE442_2375434_PA2.out test.disk -delete dest_5
+./EE442_2375434_PA2.out test.disk -write file2.txt new_f_2
+./EE442_2375434_PA2.out test.disk -delete dest_3_copy
+./EE442_2375434_PA2.out test.disk -duplicate new_f_2
+./EE442_2375434_PA2.out test.disk -duplicate new_f_2_copy
+
+cat file1.txt file2.txt file3.txt file4.txt file5.txt >> concat.txt
+
+./EE442_2375434_PA2.out test.disk -write concat.txt concat
+
+./EE442_2375434_PA2.out test.disk -defragment
+
+
+./EE442_2375434_PA2.out test.disk -printfilelist
